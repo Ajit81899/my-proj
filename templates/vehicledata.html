@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Predict vehicle insurance response using machine learning. Enter customer details and get instant predictions.">
+    <title>Vehicle Insurance Predictor — ML-Powered</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+</head>
+
+<body>
+
+    <!-- Animated Background Orbs -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="main-container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
+                </svg>
+            </div>
+            <h1>Vehicle Insurance Predictor</h1>
+            <p class="subtitle">ML-powered prediction engine to determine customer insurance response</p>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value">381K</div>
+                <div class="stat-label">Data Points</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">11</div>
+                <div class="stat-label">Features</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">RF</div>
+                <div class="stat-label">Algorithm</div>
+            </div>
+        </div>
+
+        <!-- Prediction Form Card -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                    </svg>
+                </span>
+                Customer Details
+            </div>
+            <p class="card-description">Enter the customer's information below to predict their insurance response.</p>
+
+            <form id="predictionForm" method="post" action="/">
+                <div class="form-grid">
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label for="Gender">Gender</label>
+                        <div class="input-wrapper">
+                            <select id="Gender" name="Gender" required>
+                                <option value="" disabled selected>Select gender</option>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label for="Age">Age</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="Age" name="Age" placeholder="e.g. 35" min="18" max="100" required>
+                        </div>
+                    </div>
+
+                    <!-- Driving License -->
+                    <div class="form-group">
+                        <label for="Driving_License">Driving License</label>
+                        <div class="input-wrapper">
+                            <select id="Driving_License" name="Driving_License" required>
+                                <option value="" disabled selected>Has license?</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Region Code -->
+                    <div class="form-group">
+                        <label for="Region_Code">Region Code</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="Region_Code" name="Region_Code" placeholder="e.g. 28" step="0.01"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Previously Insured -->
+                    <div class="form-group">
+                        <label for="Previously_Insured">Previously Insured</label>
+                        <div class="input-wrapper">
+                            <select id="Previously_Insured" name="Previously_Insured" required>
+                                <option value="" disabled selected>Previously insured?</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Annual Premium -->
+                    <div class="form-group">
+                        <label for="Annual_Premium">Annual Premium (₹)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="Annual_Premium" name="Annual_Premium" placeholder="e.g. 30000"
+                                step="0.01" required>
+                        </div>
+                    </div>
+
+                    <!-- Policy Sales Channel -->
+                    <div class="form-group">
+                        <label for="Policy_Sales_Channel">Policy Sales Channel</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="Policy_Sales_Channel" name="Policy_Sales_Channel"
+                                placeholder="e.g. 26" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <!-- Vintage -->
+                    <div class="form-group">
+                        <label for="Vintage">Vintage (Days)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="Vintage" name="Vintage" placeholder="e.g. 150" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- Vehicle Age < 1 Year -->
+                    <div class="form-group">
+                        <label for="Vehicle_Age_lt_1_Year">Vehicle Age &lt; 1 Year</label>
+                        <div class="input-wrapper">
+                            <select id="Vehicle_Age_lt_1_Year" name="Vehicle_Age_lt_1_Year" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Age > 2 Years -->
+                    <div class="form-group">
+                        <label for="Vehicle_Age_gt_2_Years">Vehicle Age &gt; 2 Years</label>
+                        <div class="input-wrapper">
+                            <select id="Vehicle_Age_gt_2_Years" name="Vehicle_Age_gt_2_Years" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Damage -->
+                    <div class="form-group full-width">
+                        <label for="Vehicle_Damage_Yes">Vehicle Previously Damaged</label>
+                        <div class="input-wrapper">
+                            <select id="Vehicle_Damage_Yes" name="Vehicle_Damage_Yes" required>
+                                <option value="" disabled selected>Has vehicle been damaged before?</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary" id="predictBtn">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                            <span class="btn-text">Predict Response</span>
+                            <span class="spinner"></span>
+                        </button>
+                        <a href="/train" class="btn btn-secondary" id="trainBtn">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z" />
+                            </svg>
+                            <span class="btn-text">Train Model</span>
+                        </a>
+                    </div>
+
+                    <!-- Result Display -->
+                    {% if context and context != "Rendering" %}
+                    <div
+                        class="result-banner {% if context == 'Response-Yes' %}success{% elif context == 'Response-No' %}danger{% else %}info{% endif %}">
+                        <div class="result-icon">
+                            {% if context == "Response-Yes" %}
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                            {% elif context == "Response-No" %}
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z" />
+                            </svg>
+                            {% else %}
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                            </svg>
+                            {% endif %}
+                        </div>
+                        <div class="result-text">
+                            {% if context == "Response-Yes" %}
+                            <h3>✅ Customer is Interested</h3>
+                            <p>The model predicts this customer is likely to respond positively to vehicle insurance.
+                            </p>
+                            {% elif context == "Response-No" %}
+                            <h3>❌ Customer is Not Interested</h3>
+                            <p>The model predicts this customer is unlikely to respond to vehicle insurance.</p>
+                            {% else %}
+                            <h3>{{ context }}</h3>
+                            <p>Pipeline status information.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with FastAPI &amp; Scikit-learn · MLOps Pipeline Project</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Loading state for predict button
+        document.getElementById('predictionForm').addEventListener('submit', function () {
+            const btn = document.getElementById('predictBtn');
+            btn.classList.add('loading');
+        });
+    </script>
+
+</body>
+
+</html>
